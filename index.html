@@ -11,6 +11,8 @@
       --primary: #3b82f6;
       --accent: #38bdf8;
       --success: #10b981;
+      --danger: #ef4444;
+      --warning: #f59e0b;
       --sensor-active: #facc15;
       --text: #f8fafc;
     }
@@ -20,7 +22,7 @@
       background-color: var(--bg-color);
       color: var(--text);
       margin: 0;
-      padding: 20px;
+      padding: 16px;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -30,24 +32,25 @@
     .container {
       background: var(--card-bg);
       border-radius: 16px;
-      padding: 24px;
+      padding: 20px;
       width: 100%;
-      max-width: 520px;
+      max-width: 540px;
       box-shadow: 0 10px 25px rgba(0,0,0,0.4);
     }
 
-    h1 { text-align: center; margin-top: 0; font-size: 24px; }
+    h1, h2 { text-align: center; margin-top: 0; font-size: 22px; }
     .view { display: none; }
     .view.active { display: block; }
 
     .menu-grid { display: flex; flex-direction: column; gap: 12px; margin-top: 20px; }
-    .btn { background: var(--primary); color: white; border: none; padding: 16px; font-size: 16px; font-weight: bold; border-radius: 10px; cursor: pointer; transition: all 0.2s ease; }
+    .btn { background: var(--primary); color: white; border: none; padding: 14px; font-size: 15px; font-weight: bold; border-radius: 10px; cursor: pointer; transition: all 0.2s ease; }
     .btn:hover { opacity: 0.9; }
     .btn-bt { background: #2563eb; }
-    .btn-disabled { background: #334155; color: #94a3b8; cursor: not-allowed; }
+    .btn-disabled { background: #334155; color: #64748b; cursor: not-allowed; }
+    .btn-success { background: var(--success); }
 
     .status-badge {
-      text-align: center; padding: 10px 16px; border-radius: 30px; font-size: 13px; font-weight: bold; margin-bottom: 20px; background: #334155; color: #94a3b8; border: 1px solid #475569; transition: all 0.3s ease;
+      text-align: center; padding: 10px 16px; border-radius: 30px; font-size: 13px; font-weight: bold; margin-bottom: 16px; background: #334155; color: #94a3b8; border: 1px solid #475569; transition: all 0.3s ease;
     }
     .status-badge.vacio { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border-color: #f59e0b; }
     .status-badge.midiendo { background: rgba(56, 189, 248, 0.15); color: #38bdf8; border-color: #0284c7; }
@@ -56,9 +59,9 @@
     .nav-back { background: transparent; border: 1px solid #475569; color: #94a3b8; padding: 8px 12px; border-radius: 6px; cursor: pointer; margin-bottom: 15px; }
 
     .tank-container {
-      position: relative; width: 180px; height: 260px; border: 4px solid #475569; border-radius: 0 0 16px 16px; margin: 0 auto 20px auto; background: #090d16; overflow: hidden;
+      position: relative; width: 160px; height: 220px; border: 4px solid #475569; border-radius: 0 0 16px 16px; margin: 0 auto 16px auto; background: #090d16; overflow: hidden;
     }
-    .water { position: absolute; bottom: 0; width: 100%; height: 0%; background: linear-gradient(180deg, var(--accent) 0%, #0284c7 100%); transition: height 0.3s ease-out; }
+    .water { position: absolute; bottom: 0; width: 100%; height: 0%; background: linear-gradient(180deg, var(--accent) 0%, #0284c7 100%); transition: height 0.5s ease-in-out; }
 
     .sensor-mark {
       position: absolute; right: 10px; display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: bold; color: #94a3b8; background: rgba(15, 23, 42, 0.85); padding: 4px 8px; border-radius: 12px; backdrop-filter: blur(2px); border: 1px solid rgba(255,255,255,0.1); z-index: 2; transition: all 0.3s ease;
@@ -79,6 +82,29 @@
     .stage-title { font-weight: bold; color: #f8fafc; }
     .stage-data { text-align: right; color: var(--accent); font-family: monospace; }
     .stage-data span { display: block; font-size: 11px; color: #94a3b8; }
+
+    .form-group { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+    .form-group label { font-size: 12px; color: #94a3b8; font-weight: bold; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+    input[type="number"] { background: #0f172a; border: 1px solid #334155; color: #fff; padding: 8px 12px; border-radius: 6px; font-size: 14px; width: 100%; box-sizing: border-box; }
+    
+    .table-container { overflow-x: auto; margin-top: 15px; border-radius: 8px; border: 1px solid #334155; }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 11px; }
+    th { background: #0f172a; color: var(--accent); padding: 8px 6px; border-bottom: 1px solid #334155; white-space: nowrap; }
+    td { padding: 8px 6px; border-bottom: 1px solid #1e293b; color: #f8fafc; font-family: monospace; white-space: nowrap; }
+
+    .realtime-card {
+      background: #131d31; border: 1px solid var(--primary); border-radius: 10px; padding: 12px; margin-bottom: 12px; text-align: center;
+    }
+    .realtime-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px; text-align: center; margin-top: 6px;
+    }
+    .realtime-val { font-size: 22px; font-weight: bold; color: var(--accent); font-family: monospace; }
+    .realtime-sub { font-size: 11px; color: #94a3b8; margin-top: 2px; }
+
+    .alert-msg {
+      display: none; background: rgba(239, 68, 68, 0.2); border: 1px solid var(--danger); color: #fca5a5; font-size: 12px; font-weight: bold; padding: 10px; border-radius: 8px; text-align: center; margin-top: 10px;
+    }
   </style>
 </head>
 <body>
@@ -89,11 +115,13 @@
     <div id="main-menu" class="view active">
       <h1>Monitoreo del Pozo</h1>
       <div class="menu-grid">
-        <button class="btn btn-disabled" onclick="alert('Módulo en desarrollo')">Extracción</button>
-        <button class="btn" onclick="mostrarPantalla('recuperacion')">Recuperación</button>
-        <button class="btn btn-disabled" onclick="alert('Módulo en desarrollo')">Validación</button>
+        <button class="btn btn-disabled" id="btnExtraccion" onclick="validarYSeleccionarModo('E')">Extracción</button>
+        <button class="btn btn-disabled" id="btnRecuperacion" onclick="validarYSeleccionarModo('R')">Recuperación</button>
+        <button class="btn btn-disabled" id="btnValidacion" onclick="validarYSeleccionarModo('V')">Validación</button>
+        <button class="btn btn-disabled" id="btnDimensiones" onclick="validarYSeleccionarModo('D')">Dimensiones de Pozo</button>
         <button class="btn btn-bt" onclick="conectarBluetooth()">Conectar Bluetooth</button>
       </div>
+      <div class="alert-msg" id="alertBT">⚠️ Debe conectar el Bluetooth primero</div>
       <div style="text-align: center; font-size: 13px; margin-top: 15px; color: #94a3b8;" id="btState">Estado BT: Desconectado</div>
     </div>
 
@@ -103,7 +131,6 @@
       
       <div class="status-badge vacio" id="statusBadge">🟡 POZO VACÍO - LISTO PARA MEDICIÓN</div>
 
-      <!-- TANQUE CON ETIQUETAS -->
       <div class="tank-container">
         <div class="sensor-mark s-100" id="mark-s100"><span class="dot"></span> S4 (100%)</div>
         <div class="sensor-mark s-66"  id="mark-s66"><span class="dot"></span> S3 (66%)</div>
@@ -113,15 +140,12 @@
       </div>
 
       <div class="stages-grid">
-        <!-- NUEVA TARJETA: ESPECIFICACIONES FIJAS DEL POZO -->
-        <div class="stage-card" style="border-left-color: var(--primary); background: #131d31; margin-bottom: 4px;">
+        <div class="stage-card" style="border-left-color: var(--primary); background: #131d31;">
           <div>
             <div class="stage-title" style="color: var(--accent);">Dimensiones del Pozo</div>
-            <div style="font-size: 11px; color: #94a3b8;" id="txtGeometria">Diámetro: -- m | Altura: -- m</div>
+            <div style="font-size: 11px; color: #94a3b8;" class="txtGeometria">Diámetro: -- m | Altura: -- m</div>
           </div>
-          <div class="stage-data" id="txtVolumenTotal" style="color: #f8fafc; font-weight: bold;">
-            -- L<span>Volumen Máx.</span>
-          </div>
+          <div class="stage-data txtVolumenTotal" style="color: #f8fafc; font-weight: bold;">-- L<span>Volumen Máx.</span></div>
         </div>
 
         <div class="stage-card" id="stage0">
@@ -157,33 +181,268 @@
       </div>
     </div>
 
+    <!-- PANTALLA 3: EXTRACCIÓN -->
+    <div id="extraccion" class="view">
+      <button class="nav-back" onclick="mostrarPantalla('main-menu')">← Volver al Menú</button>
+
+      <div class="stage-card" style="border-left-color: var(--primary); background: #131d31; margin-bottom: 12px;">
+        <div>
+          <div class="stage-title" style="color: var(--accent);">Dimensiones del Pozo</div>
+          <div style="font-size: 11px; color: #94a3b8;" class="txtGeometria">Diámetro: -- m | Altura: -- m</div>
+        </div>
+        <div class="stage-data txtVolumenTotal" style="color: #f8fafc; font-weight: bold;">-- L<span>Volumen Máx.</span></div>
+      </div>
+
+      <div class="status-badge" id="statusBadgeExt">⚪ MODO EXTRACCIÓN LISTO</div>
+
+      <div class="realtime-card" style="margin-bottom: 10px;">
+        <div style="font-size: 11px; color: #94a3b8; font-weight: bold; text-align: center;">LECTURA INSTANTÁNEA DEL FLUJÓMETRO</div>
+        <div class="realtime-grid">
+          <div>
+            <div class="realtime-val" id="txtExtCaudalLeido" style="color: var(--accent);">0.00 L/h</div>
+            <div class="realtime-sub">Caudal Leído</div>
+          </div>
+          <div>
+            <div class="realtime-val" id="txtExtCaudalCorr" style="color: var(--success);">0.00 L/h</div>
+            <div class="realtime-sub">Caudal Corregido</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tank-container">
+        <div class="sensor-mark" style="top: 35%;" id="mark-ext-s2"><span class="dot"></span> S2 (Sup)</div>
+        <div class="sensor-mark" style="top: 55%;" id="mark-ext-s1"><span class="dot"></span> S1 (Inf)</div>
+        <div class="water" id="waterLevelExt" style="height: 45%;"></div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Profundidad S1 (m):</label>
+          <input type="number" id="inpProfundidad" value="1.00" step="0.1">
+        </div>
+        <div class="form-group">
+          <label>Velocidad Bomba (%):</label>
+          <input type="number" id="inpVelBomba" value="50" min="0" max="100" oninput="enviarConfigBomba()">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Caudal Nom. Bomba (L/h):</label>
+          <input type="number" id="inpQMax" value="1000" oninput="enviarConfigBomba()">
+        </div>
+        <div class="form-group">
+          <label>Factor de Ajuste:</label>
+          <input type="number" id="inpFactor" value="1.00" step="0.01" oninput="enviarConfigBomba()">
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 10px;">
+        <button class="btn btn-success" onclick="agregarFilaDataSheet()">➕ Agregar</button>
+        <button class="btn" style="background: #ef4444;" onclick="limpiarTablaDataSheet()">🗑️ Limpiar</button>
+        <button class="btn" style="background: #475569;" onclick="exportarCSV()">📥 Exportar</button>
+      </div>
+
+      <div class="table-container">
+        <table id="tablaDataSheet">
+          <thead>
+            <tr>
+              <th style="width: 25px; text-align: center;">#</th>
+              <th>Profundidad</th>
+              <th>Velocidad Bomba</th>
+              <th>Caudal Leído</th>
+              <th>Caudal Corr.</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Filas dinámicas -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- PANTALLA 4: VALIDACIÓN EN TIEMPO REAL -->
+    <div id="validacion" class="view">
+      <button class="nav-back" onclick="mostrarPantalla('main-menu')">← Volver al Menú</button>
+
+      <div class="stage-card" style="border-left-color: var(--primary); background: #131d31; margin-bottom: 12px;">
+        <div>
+          <div class="stage-title" style="color: var(--accent);">Dimensiones del Pozo</div>
+          <div style="font-size: 11px; color: #94a3b8;" class="txtGeometria">Diámetro: -- m | Altura: -- m</div>
+        </div>
+        <div class="stage-data txtVolumenTotal" style="color: #f8fafc; font-weight: bold;">-- L<span>Volumen Máx.</span></div>
+      </div>
+
+      <div class="status-badge" id="statusBadgeVal">⚪ MODO VALIDACIÓN LISTO</div>
+
+      <!-- VISUALIZACIÓN UNIFICADA DE CAUDAL LEÍDO -->
+      <div class="realtime-card">
+        <div style="font-size: 12px; color: #94a3b8; font-weight: bold;">MEDICIÓN EN TIEMPO REAL</div>
+        <div class="realtime-val" id="txtValCaudalLeido" style="margin-top: 4px;">0.00 L/h</div>
+        <div class="realtime-sub">Caudal Leído</div>
+      </div>
+
+      <div class="tank-container">
+        <div class="sensor-mark" style="top: 35%;" id="mark-val-s2"><span class="dot"></span> S2 (Sup)</div>
+        <div class="sensor-mark" style="top: 55%;" id="mark-val-s1"><span class="dot"></span> S1 (Inf)</div>
+        <div class="water" id="waterLevelVal" style="height: 45%;"></div>
+      </div>
+
+      <div class="form-group">
+        <label>Caudal Nom. Bomba (L/h):</label>
+        <input type="number" id="inpQMaxVal" value="1000" oninput="enviarConfigValidacion()">
+      </div>
+    </div>
+
+    <!-- PANTALLA 5: DIMENSIONES DEL POZO -->
+    <div id="dimensiones" class="view">
+      <button class="nav-back" onclick="mostrarPantalla('main-menu')">← Volver al Menú</button>
+
+      <h2>Configuración de Geometría</h2>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Diámetro del Pozo (m):</label>
+          <input type="number" id="inpDiametroCfg" value="0.50" step="0.05" oninput="calcularVolumenCfg()">
+        </div>
+        <div class="form-group">
+          <label>Altura del Pozo (m):</label>
+          <input type="number" id="inpAlturaCfg" value="3.00" step="0.1" oninput="calcularVolumenCfg()">
+        </div>
+      </div>
+
+      <div class="realtime-card" style="margin-top: 10px;">
+        <div style="font-size: 12px; color: #94a3b8; font-weight: bold; text-align: center;">VOLUMEN MÁXIMO CALCULADO</div>
+        <div class="realtime-val" id="txtVolumenCfg" style="font-size: 26px; margin-top: 5px;">589.0 L</div>
+      </div>
+
+      <button class="btn btn-success" style="width: 100%; margin-top: 10px;" onclick="guardarDimensionesPozo()">💾 Guardar y Enviar a Arduino</button>
+    </div>
+
   </div>
 
   <script>
     let bluetoothDevice;
     let bluetoothCharacteristic;
+    let bluetoothConectado = false;
     let rxBuffer = ""; 
+
+    let ultimoCaudalLeido = 0.0;
+    let ultimoCaudalCorr  = 0.0;
+    let contadorFilas = 0;
 
     function mostrarPantalla(idPantalla) {
       document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
       document.getElementById(idPantalla).classList.add('active');
     }
 
+    function validarYSeleccionarModo(modo) {
+      if (!bluetoothConectado) {
+        let alertBox = document.getElementById('alertBT');
+        alertBox.style.display = 'block';
+        setTimeout(() => alertBox.style.display = 'none', 3000);
+        return;
+      }
+
+      if (modo === 'E') mostrarPantalla('extraccion');
+      if (modo === 'R') mostrarPantalla('recuperacion');
+      if (modo === 'V') mostrarPantalla('validacion');
+      if (modo === 'D') mostrarPantalla('dimensiones');
+
+      seleccionarModo(modo);
+    }
+
+    async function seleccionarModo(modo) {
+      if (bluetoothCharacteristic) {
+        const encoder = new TextEncoder();
+        await bluetoothCharacteristic.writeValue(encoder.encode("MODO:" + modo + "\n"));
+        if (modo === 'E') enviarConfigBomba();
+        if (modo === 'V') enviarConfigValidacion();
+      }
+    }
+
+    function calcularVolumenCfg() {
+      let d = parseFloat(document.getElementById('inpDiametroCfg').value) || 0;
+      let h = parseFloat(document.getElementById('inpAlturaCfg').value) || 0;
+      let r = d / 2.0;
+      let vol = Math.PI * r * r * h * 1000.0;
+      document.getElementById('txtVolumenCfg').innerText = `${vol.toFixed(1)} L`;
+    }
+
+    async function guardarDimensionesPozo() {
+      let d = document.getElementById('inpDiametroCfg').value || 0.5;
+      let h = document.getElementById('inpAlturaCfg').value || 3.0;
+
+      if (bluetoothCharacteristic) {
+        let msg = `SET_CFG:${d}:${h}\n`;
+        const encoder = new TextEncoder();
+        await bluetoothCharacteristic.writeValue(encoder.encode(msg));
+        alert("Dimensiones actualizadas y enviadas al Arduino.");
+        mostrarPantalla('main-menu');
+      }
+    }
+
+    async function enviarConfigBomba() {
+      if (!bluetoothCharacteristic) return;
+      let qMax = document.getElementById('inpQMax').value || 1000;
+      let factor = document.getElementById('inpFactor').value || 1.00;
+      let vel = document.getElementById('inpVelBomba').value || 0;
+
+      let msg = `CFG_BOMBA:${qMax}:${factor}:${vel}\n`;
+      const encoder = new TextEncoder();
+      await bluetoothCharacteristic.writeValue(encoder.encode(msg));
+    }
+
+    async function enviarConfigValidacion() {
+      if (!bluetoothCharacteristic) return;
+      let qMax = document.getElementById('inpQMaxVal').value || 1000;
+
+      let msg = `CFG_VAL:${qMax}\n`;
+      const encoder = new TextEncoder();
+      await bluetoothCharacteristic.writeValue(encoder.encode(msg));
+    }
+
     function actualizarDatosPozo(porcentaje) {
       porcentaje = Math.min(100, Math.max(0, porcentaje));
-      document.getElementById('waterLevel').style.height = porcentaje + '%';
+      let wl = document.getElementById('waterLevel');
+      if (wl) wl.style.height = porcentaje + '%';
 
       const badge = document.getElementById('statusBadge');
-      if (porcentaje <= 0.0) {
-        badge.className = "status-badge vacio";
-        badge.innerText = "🟡 POZO VACÍO - LISTO PARA MEDICIÓN";
-      } else if (porcentaje < 98.0) {
-        badge.className = "status-badge midiendo";
-        badge.innerText = "🔵 MIDIENDO: " + porcentaje.toFixed(1) + "% ALCANZADO";
-      } else {
-        badge.className = "status-badge completo";
-        badge.innerText = "🟢 LLENADO 100% COMPLETO";
+      if (badge) {
+        if (porcentaje <= 0.0) {
+          badge.className = "status-badge vacio";
+          badge.innerText = "🟡 POZO VACÍO - LISTO PARA MEDICIÓN";
+          resetearTablaEtapas();
+        } else if (porcentaje < 98.0) {
+          badge.className = "status-badge midiendo";
+          badge.innerText = "🔵 MIDIENDO: " + porcentaje.toFixed(1) + "% ALCANZADO";
+        } else {
+          badge.className = "status-badge completo";
+          badge.innerText = "🟢 LLENADO 100% COMPLETO";
+        }
       }
+    }
+
+    function resetearTablaEtapas() {
+      ['mark-s0', 'mark-s33', 'mark-s66', 'mark-s100'].forEach(id => {
+        let el = document.getElementById(id);
+        if (el) el.classList.remove('active');
+      });
+
+      ['stage0', 'stage33', 'stage66', 'stage100'].forEach(id => {
+        let el = document.getElementById(id);
+        if (el) el.className = "stage-card";
+      });
+
+      let txt0 = document.getElementById('txt0');
+      let txt33 = document.getElementById('txt33');
+      let txt66 = document.getElementById('txt66');
+      let txt100 = document.getElementById('txt100');
+
+      if (txt0) txt0.innerText = "En espera de llenado...";
+      if (txt33) txt33.innerHTML = "-- h<span>-- L/h</span>";
+      if (txt66) txt66.innerHTML = "-- h<span>-- L/h</span>";
+      if (txt100) txt100.innerHTML = "-- h<span>-- L/h</span>";
     }
 
     function procesarMensajeSerial(linea) {
@@ -197,29 +456,117 @@
       else if (linea === "VACIO") {
         resetearTablaEtapas();
         actualizarDatosPozo(0);
-      } 
-      else if (linea === "ETAPA:0") {
-        document.getElementById('mark-s0').classList.add('active');
-        document.getElementById('stage0').className = "stage-card active";
-        document.getElementById('txt0').innerText = "Conteo iniciado...";
-      } 
+      }
       else if (linea.startsWith("CFG:")) {
-        // Recepción de datos fijos del Arduino (CFG:DIAMETRO:ALTURA:VOLUMEN)
         let partes = linea.split(":");
         if (partes.length >= 4) {
           let diametro = parseFloat(partes[1]).toFixed(2);
           let altura = parseFloat(partes[2]).toFixed(2);
           let volumen = parseFloat(partes[3]).toFixed(1);
 
-          document.getElementById('txtGeometria').innerText = `Diámetro: ${diametro} m | Altura: ${altura} m`;
-          document.getElementById('txtVolumenTotal').innerHTML = `${volumen} L<span>Volumen Máx.</span>`;
+          document.querySelectorAll('.txtGeometria').forEach(el => {
+            el.innerText = `Diámetro: ${diametro} m | Altura: ${altura} m`;
+          });
+          document.querySelectorAll('.txtVolumenTotal').forEach(el => {
+            el.innerHTML = `${volumen} L<span>Volumen Máx.</span>`;
+          });
+
+          document.getElementById('inpDiametroCfg').value = diametro;
+          document.getElementById('inpAlturaCfg').value = altura;
+          document.getElementById('txtVolumenCfg').innerText = `${volumen} L`;
         }
       }
+      else if (linea.startsWith("EXT_DATOS:")) {
+        let partes = linea.split(":");
+        if (partes.length >= 6) {
+          let estado = partes[1];
+          ultimoCaudalLeido = parseFloat(partes[2]).toFixed(2);
+          ultimoCaudalCorr  = parseFloat(partes[3]).toFixed(2);
+          let sInf = partes[4] === "1";
+          let sSup = partes[5] === "1";
+
+          document.getElementById('txtExtCaudalLeido').innerText = `${ultimoCaudalLeido} L/h`;
+          document.getElementById('txtExtCaudalCorr').innerText = `${ultimoCaudalCorr} L/h`;
+
+          let markS1 = document.getElementById('mark-ext-s1');
+          let markS2 = document.getElementById('mark-ext-s2');
+          if (markS1) { if (sInf) markS1.classList.add('active'); else markS1.classList.remove('active'); }
+          if (markS2) { if (sSup) markS2.classList.add('active'); else markS2.classList.remove('active'); }
+
+          let waterExt = document.getElementById('waterLevelExt');
+          const badge = document.getElementById('statusBadgeExt');
+
+          if (estado === "EQUILIBRIO") {
+            if (waterExt) waterExt.style.height = "45%";
+            if (badge) {
+              badge.className = "status-badge completo";
+              badge.innerText = "🟢 PUNTO DE EQUILIBRIO ALCANZADO";
+            }
+          } else if (estado === "EXCESO") {
+            if (waterExt) waterExt.style.height = "75%";
+            if (badge) {
+              badge.className = "status-badge midiendo";
+              badge.innerText = "🔵 EXCESO: BOMBA LENTA";
+            }
+          } else {
+            if (waterExt) waterExt.style.height = "20%";
+            if (badge) {
+              badge.className = "status-badge vacio";
+              badge.innerText = "🔴 DÉFICIT: BOMBA RÁPIDA";
+            }
+          }
+        }
+      }
+      else if (linea.startsWith("VAL_DATOS:")) {
+        // Formato: VAL_DATOS:ESTADO:CAUDAL_LEIDO:S_INF:S_SUP
+        let partes = linea.split(":");
+        if (partes.length >= 5) {
+          let estado = partes[1];
+          let caudalLeido = parseFloat(partes[2]).toFixed(2);
+          let sInf = partes[3] === "1";
+          let sSup = partes[4] === "1";
+
+          document.getElementById('txtValCaudalLeido').innerText = `${caudalLeido} L/h`;
+
+          let markS1 = document.getElementById('mark-val-s1');
+          let markS2 = document.getElementById('mark-val-s2');
+          if (markS1) { if (sInf) markS1.classList.add('active'); else markS1.classList.remove('active'); }
+          if (markS2) { if (sSup) markS2.classList.add('active'); else markS2.classList.remove('active'); }
+
+          let waterVal = document.getElementById('waterLevelVal');
+          const badge = document.getElementById('statusBadgeVal');
+
+          if (estado === "EQUILIBRIO") {
+            if (waterVal) waterVal.style.height = "45%";
+            if (badge) {
+              badge.className = "status-badge completo";
+              badge.innerText = "🟢 VALIDADOS: CAUDAL EN EQUILIBRIO";
+            }
+          } else if (estado === "EXCESO") {
+            if (waterVal) waterVal.style.height = "75%";
+            if (badge) {
+              badge.className = "status-badge midiendo";
+              badge.innerText = "🔵 EXCESO: DISMINUIR POTENCIÓMETRO";
+            }
+          } else {
+            if (waterVal) waterVal.style.height = "20%";
+            if (badge) {
+              badge.className = "status-badge vacio";
+              badge.innerText = "🔴 DÉFICIT: AUMENTAR POTENCIÓMETRO";
+            }
+          }
+        }
+      }
+      else if (linea === "ETAPA:0") {
+        document.getElementById('mark-s0').classList.add('active');
+        document.getElementById('stage0').className = "stage-card active";
+        document.getElementById('txt0').innerText = "Conteo iniciado...";
+      } 
       else if (linea.startsWith("D:")) {
         let partes = linea.split(":");
         if (partes.length >= 4) {
           let nivel = partes[1];
-          let tiempo = parseFloat(partes[2]).toFixed(2); // Formateado a 2 decimales
+          let tiempo = parseFloat(partes[2]).toFixed(2);
           let flujo = parseFloat(partes[3]).toFixed(2);
 
           if (nivel === "33") {
@@ -241,23 +588,52 @@
       }
     }
 
-    function resetearTablaEtapas() {
-      ['mark-s0', 'mark-s33', 'mark-s66', 'mark-s100'].forEach(id => {
-        document.getElementById(id).classList.remove('active');
+    function agregarFilaDataSheet() {
+      let prof = parseFloat(document.getElementById('inpProfundidad').value).toFixed(2);
+      let vel = document.getElementById('inpVelBomba').value;
+
+      contadorFilas++;
+
+      let tbody = document.querySelector('#tablaDataSheet tbody');
+      let row = document.createElement('tr');
+      row.innerHTML = `
+        <td style="text-align: center; color: #94a3b8; font-weight: bold;">${contadorFilas}</td>
+        <td>${prof} m</td>
+        <td>${vel}%</td>
+        <td>${ultimoCaudalLeido} L/h</td>
+        <td>${ultimoCaudalCorr} L/h</td>
+      `;
+      tbody.appendChild(row);
+    }
+
+    function limpiarTablaDataSheet() {
+      if (confirm("¿Estás seguro de que deseas borrar todos los registros capturados de la tabla?")) {
+        let tbody = document.querySelector('#tablaDataSheet tbody');
+        tbody.innerHTML = "";
+        contadorFilas = 0;
+      }
+    }
+
+    function exportarCSV() {
+      let csv = "#,Profundidad (m),Velocidad Bomba (%),Caudal Leido (L/h),Caudal Corregido (L/h)\n";
+      let rows = document.querySelectorAll("#tablaDataSheet tbody tr");
+
+      rows.forEach(r => {
+        let cols = r.querySelectorAll("td");
+        let rowData = Array.from(cols).map(c => c.innerText.replace('%', '').replace(' m', '').replace(' L/h', '')).join(",");
+        csv += rowData + "\n";
       });
 
-      ['stage0', 'stage33', 'stage66', 'stage100'].forEach(id => {
-        document.getElementById(id).className = "stage-card";
-      });
-      document.getElementById('txt0').innerText = "En espera de llenado...";
-      document.getElementById('txt33').innerHTML = "-- h<span>-- L/h</span>";
-      document.getElementById('txt66').innerHTML = "-- h<span>-- L/h</span>";
-      document.getElementById('txt100').innerHTML = "-- h<span>-- L/h</span>";
+      let blob = new Blob([csv], { type: 'text/csv' });
+      let link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = 'DataSheet_Pozo.csv';
+      link.click();
     }
 
     async function conectarBluetooth() {
       if (!navigator.bluetooth) {
-        alert("Web Bluetooth requiere ejecutar la página desde Microsoft Edge o Live Server.");
+        alert("Web Bluetooth requiere ejecutar la página desde Microsoft Edge o Bluefy en iOS.");
         return;
       }
 
@@ -289,12 +665,20 @@
           rxBuffer = lineas[lineas.length - 1];
         });
 
+        bluetoothConectado = true;
         document.getElementById('btState').innerText = "Estado BT: Conectado (" + bluetoothDevice.name + ")";
         document.getElementById('btState').style.color = "#10b981";
 
-        // Solicita automáticamente los datos de dimensiones al Arduino
+        ['btnExtraccion', 'btnRecuperacion', 'btnValidacion', 'btnDimensiones'].forEach(id => {
+          let btn = document.getElementById(id);
+          if (btn) btn.classList.remove('btn-disabled');
+        });
+
         const encoder = new TextEncoder();
         await bluetoothCharacteristic.writeValue(encoder.encode("C\n"));
+        setTimeout(async () => {
+          if (bluetoothCharacteristic) await bluetoothCharacteristic.writeValue(encoder.encode("C\n"));
+        }, 300);
 
       } catch (error) {
         document.getElementById('btState').innerText = "Estado BT: Error de conexión";
